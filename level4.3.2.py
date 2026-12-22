@@ -211,3 +211,88 @@ def sales_analysis(sales):
 print(sales_analysis(sales))
 
 print("*10*******************************")
+students = {
+    "Anna": {
+        "grades": [85, 90, 95, 100],
+        "attendance": 95,
+        "city": "London"
+    },
+    "John": {
+        "grades": [60, 70, 75, 65],
+        "attendance": 80,
+        "city": "Manchester"
+    },
+    "Mike": {
+        "grades": [90, 95, 100, 95],
+        "attendance": 98,
+        "city": "London"
+    },
+    "Kate": {
+        "grades": [80, 85, 90, 85],
+        "attendance": 92,
+        "city": "Bristol"
+    },
+    "Alex": {
+        "grades": [95, 90, 85, 100],
+        "attendance": 96,
+        "city": "London"
+    }
+}
+def advanced_student_analysis(students):
+    avg = {
+        key: round(sum (value["grades"]) / len(value["grades"]), 2)
+        for key,value in students.items()
+        if round(sum (value["grades"]) / len(value["grades"]), 2) >= 85
+    }
+    att = {
+        key: value["attendance"] 
+        for key,value in students.items()
+        if value["attendance"] >= 90 and key in avg
+    }
+    count = {}
+    for key,value in students.items(): 
+        if key not in att :
+            continue
+        cn = 0
+        for grade in value["grades"]:
+            if grade >= 90:
+                cn+=1
+        count[key] = cn
+    
+    res = []
+    for key,value in count.items():
+        tr = (key, avg[key], count[key], students[key]["city"])
+        res.append(tr)
+    srt = sorted(res, key=lambda item:(-item[1], -item[2], item[0]))
+    return srt
+print(advanced_student_analysis(students))
+
+
+
+
+
+
+
+
+
+
+
+print("*11**************************---------------------------------*****")
+students = {
+    "Anna": [85, 90, 95, 90],
+    "John": [90, 85, 90, 85],
+    "Mike": [95, 95, 90, 100],
+    "Kate": [85, 90, 85, 90],
+}
+
+def student_ranking(students):
+    ranking = []
+
+    for name, grades in students.items():
+        avg_grade = round(sum(grades) / len(grades), 2)
+        count_90 = sum(1 for grade in grades if grade >= 90)
+        ranking.append((name, avg_grade, count_90))
+
+    return sorted(ranking, key=lambda item: (-item[1], -item[2], item[0]))
+
+print(student_ranking(students))
