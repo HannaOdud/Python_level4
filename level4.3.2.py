@@ -40,8 +40,8 @@ products = [
     {"name": "Monitor", "price": 350, "rating": 4.7}
 ]
 def filter_products(products, min_price, min_rating):
-    return [product for product in products
-            if product["price"] >= min_price and product["rating"] >= min_rating ]
+    return {product["name"]:{"price": product["price"], "rating":product["rating"]} for product in products
+            if product["price"] >= min_price and product["rating"] >= min_rating }
 print(filter_products(products, 300, 4.7))
 
 print("*4*******************************")
@@ -64,6 +64,22 @@ def department_statistics(employees):
     }  
     return res
 print(department_statistics(employees))
+
+ #OR
+def department_statistics2(employees):
+    dept = {}
+    for key, value in employees.items():
+        department = value["department"]
+        salary = value["salary"]
+        if department in dept:
+            dept[department].append(salary)
+        else:  
+            dept[department] = [salary]
+    return {
+        key: round(sum(value)/len(value),2)
+        for key,value in dept.items()
+    }
+print(department_statistics2(employees))
 
 print("*5*******************************")
 products = [
@@ -117,13 +133,42 @@ students = {
 def analyze_performance(students):
     return {
         key:{
-            "average": round(sum(value)/len(value),2)
+            "average": round(sum(value["grades"])/len(value["grades"]),2),
+            "attendance": value["attendance"]
         }
         for key,value in students.items()
         if round(sum(value["grades"])/len(value["grades"]),2) >= 85 and value["attendance"] >= 90
     }
 print(analyze_performance(students))
 
+print("*7*******************************")
+products = [
+    {"name": "Laptop", "price": 1200, "category": "Electronics"},
+    {"name": "Mouse", "price": 25, "category": "Accessories"},
+    {"name": "Phone", "price": 800, "category": "Electronics"},
+    {"name": "Keyboard", "price": 70, "category": "Accessories"},
+    {"name": "Monitor", "price": 350, "category": "Electronics"}
+]
+def most_expensive_by_category(products):
+    group = {}
+    for product in products:
+        category = product["category"]
+        if category in group:
+            if product["price"] > group[category]["price"]:
+                group[category] = {"name": product["name"], "price": product["price"]}
+        else:
+            group[category] = {"name": product["name"], "price": product["price"]}
+    return group
+print(most_expensive_by_category(products))
 
-
-
+print("*8*******************************")
+students = {
+    "Anna": [85, 90, 95, 90],
+    "John": [90, 85, 90, 85],
+    "Mike": [95, 95, 90, 100],
+    "Kate": [85, 90, 85, 90]
+}
+def student_ranking(students):
+    res = [
+        round(sum(student)/len(student),2),
+    ]
