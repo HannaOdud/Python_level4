@@ -27,7 +27,7 @@ def filter_students(students, min_grade):
             "average":round(sum(value)/len(value),2)
         }
         for key,value in students.items()
-        if round(sum(value)/len(value)) > min_grade
+        if sum(value)/len(value) >= min_grade
     }
 print(filter_students(students, 85))
 
