@@ -45,3 +45,85 @@ def filter_products(products, min_price, min_rating):
 print(filter_products(products, 300, 4.7))
 
 print("*4*******************************")
+employees = {
+    "Anna": {"salary": 3000, "department": "IT"},
+    "John": {"salary": 2500, "department": "HR"},
+    "Mike": {"salary": 4000, "department": "IT"},
+    "Kate": {"salary": 3500, "department": "Finance"},
+    "Alex": {"salary": 2800, "department": "IT"}
+}
+def department_statistics(employees):
+    dept = {}
+    for name, info in employees.items():
+        department = info["department"]
+        salary = info["salary"]
+        dept.setdefault(department, []).append(salary)
+    res = {
+        department: round(sum(salaries)/len(salaries),2)
+        for department,salaries in dept.items()
+    }  
+    return res
+print(department_statistics(employees))
+
+print("*5*******************************")
+products = [
+    {"name": "Laptop", "price": 1200, "category": "Electronics"},
+    {"name": "Mouse", "price": 25, "category": "Accessories"},
+    {"name": "Phone", "price": 800, "category": "Electronics"},
+    {"name": "Keyboard", "price": 70, "category": "Accessories"},
+    {"name": "Monitor", "price": 350, "category": "Electronics"}
+]
+def group_products(products):
+    grouped = {}
+    for product in products:
+        category = product["category"]
+        item = product["name"]
+        grouped.setdefault(category,[]).append(item)
+   
+    return grouped   
+print(group_products(products))
+
+#OR
+def group_products2(products):
+    grouped2 = {}
+    for product in products:
+        category = product["category"]
+        if category in grouped2:
+            grouped2[category].append(product["name"])
+        else:
+            grouped2[category] = [product["name"]]
+    return grouped2
+print(group_products2(products))
+
+print("*6*******************************")
+students = {
+    "Anna": {
+        "grades": [85, 90, 95],
+        "attendance": 95
+    },
+    "John": {
+        "grades": [60, 70, 65],
+        "attendance": 80
+    },
+    "Mike": {
+        "grades": [90, 95, 100],
+        "attendance": 98
+    },
+    "Kate": {
+        "grades": [75, 80, 85],
+        "attendance": 90
+    }
+}
+def analyze_performance(students):
+    return {
+        key:{
+            "average": round(sum(value)/len(value),2)
+        }
+        for key,value in students.items()
+        if round(sum(value["grades"])/len(value["grades"]),2) >= 85 and value["attendance"] >= 90
+    }
+print(analyze_performance(students))
+
+
+
+
