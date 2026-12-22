@@ -186,3 +186,28 @@ def student_ranking(students):
     srt = sorted(res, key=lambda item: (-item[1], -item[2], item[0]))
     return srt
 print(student_ranking(students))
+
+print("*9*******************************")
+sales = [
+    {"employee": "Anna", "amount": 1200, "region": "North"},
+    {"employee": "John", "amount": 800, "region": "South"},
+    {"employee": "Mike", "amount": 1500, "region": "North"},
+    {"employee": "Kate", "amount": 900, "region": "South"},
+    {"employee": "Alex", "amount": 1100, "region": "North"}
+]
+def sales_analysis(sales):
+    group = {}
+    
+    for sale in sales:
+        region = sale["region"]
+        if region in group:
+            group[region].append(sale["amount"])
+        else:
+            group[region] = [sale["amount"]]
+            #group[region] = sale["amount"]
+    print(group)
+    return {region: sum(amount)
+        for region,amount in group.items()}
+print(sales_analysis(sales))
+
+print("*10*******************************")
