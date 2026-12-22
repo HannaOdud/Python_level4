@@ -169,6 +169,20 @@ students = {
     "Kate": [85, 90, 85, 90]
 }
 def student_ranking(students):
-    res = [
-        round(sum(student)/len(student),2),
-    ]
+    avg = {
+        key: round(sum(value)/len(value),2) for key,value in students.items()
+    }
+    coun = {}
+    for key,value in students.items():
+        cn = 0
+        for mark in value:
+            if mark >=90:
+                cn+=1
+        coun[key] = cn
+    res = []
+    for i in range(len(students.items())):
+        tupl = (list(students.keys())[i], list(avg.values())[i], list(coun.values())[i])
+        res.append(tupl)
+    srt = sorted(res, key=lambda item: (-item[1], -item[2], item[0]))
+    return srt
+print(student_ranking(students))
