@@ -114,3 +114,128 @@ def student_ranking(students):
             result.append((key, round(avg,2), quant))
     return sorted(result, key=lambda item: (-item[1], -item[2], item[0]))
 print(student_ranking(students))
+
+print("*7*******************************")
+products = [
+    {"name": "Laptop", "price": 1200, "category": "Electronics"},
+    {"name": "Mouse", "price": 25, "category": "Accessories"},
+    {"name": "Phone", "price": 800, "category": "Electronics"},
+    {"name": "Keyboard", "price": 70, "category": "Accessories"},
+    {"name": "Monitor", "price": 350, "category": "Electronics"},
+    {"name": "Headphones", "price": 150, "category": "Accessories"}
+]
+def most_expensive_products(products):
+
+    grouped = {}
+    for item in products:
+        category = item["category"]
+        data = {"name": item["name"], "price": item["price"]}
+        if category not in grouped:
+            grouped[category] = {"max": data, "min": data}
+        else:
+            if item["price"] > grouped[category]["max"]["price"]:
+                grouped[category]["max"] = data
+            if item["price"] < grouped[category]["min"]["price"]:
+                grouped[category]["min"] = data
+    return grouped
+print(most_expensive_products(products))
+
+from collections import defaultdict
+def most_expensive_products2(products):
+    by_category = defaultdict(list)
+
+    for item in products:
+        by_category[item["category"]].append(
+            {"name": item["name"], "price":item["price"]}
+        )
+    return {
+      category: {
+          "max": max(items, key=lambda x: x["price"]),
+          "min": min(items, key=lambda x: x["price"]),
+      }
+      for category, items in by_category.items()
+  }
+print(most_expensive_products2(products))
+
+print("*8*******************************")
+sales = [
+    {"employee": "Anna", "amount": 1200, "region": "North"},
+    {"employee": "John", "amount": 800, "region": "South"},
+    {"employee": "Mike", "amount": 1500, "region": "North"},
+    {"employee": "Kate", "amount": 900, "region": "South"},
+    {"employee": "Alex", "amount": 1100, "region": "North"},
+    {"employee": "Emma", "amount": 1300, "region": "South"}
+]
+def sales_ranking(sales):
+    group = {}
+    for item in sales:
+        name = item["employee"]
+        sale_sum = item["amount"]
+        group[name] = sale_sum
+    res = []
+    for key,value in group.items():
+        res.append((key,value))
+    print(res)
+    return sorted(res, key=lambda x: (-x[1], x[0]))
+print(sales_ranking(sales))
+
+
+print("*9*******************************")
+employees = {
+    "Anna": {"salary": 3000, "department": "IT", "experience": 5},
+    "John": {"salary": 2500, "department": "HR", "experience": 2},
+    "Mike": {"salary": 4000, "department": "IT", "experience": 8},
+    "Kate": {"salary": 3500, "department": "Finance", "experience": 6},
+    "Alex": {"salary": 2800, "department": "IT", "experience": 3},
+    "Emma": {"salary": 3200, "department": "HR", "experience": 4}
+}
+def employee_analysis(employees):
+    res = {}
+    for key,value in  employees.items():
+        if value["salary"] >= 3000 and value[ "experience"] >= 4:
+            res [key] = {
+                "salary":value["salary"],
+                "department": value["department"],
+                "experience": value[ "experience"]
+            }
+    return res
+print(employee_analysis(employees))
+
+print("*10*******************************")
+students = {
+    "Anna": {
+        "grades": [90, 85, 95, 100],
+        "attendance": 95,
+        "city": "London"
+    },
+    "John": {
+        "grades": [70, 75, 80, 85],
+        "attendance": 80,
+        "city": "Manchester"
+    },
+    "Mike": {
+        "grades": [95, 100, 90, 95],
+        "attendance": 98,
+        "city": "London"
+    },
+    "Kate": {
+        "grades": [80, 85, 90, 95],
+        "attendance": 92,
+        "city": "Bristol"
+    },
+    "Alex": {
+        "grades": [100, 95, 90, 100],
+        "attendance": 99,
+        "city": "London"
+    }
+}
+def advanced_student_analysis(students):
+    res = []
+    for key,value in students.items():
+        avg = sum(value["grades"]) / len(value["grades"])
+        high_grades = len([ grade for grade in value["grades"] if grade >= 90])
+        unique_grades = len(set(value["grades"]))
+        if avg >= 85 and value["attendance"] >= 90:
+            res.append((key, avg, high_grades,unique_grades,value["city"]))
+    return res
+print(advanced_student_analysis(students))
