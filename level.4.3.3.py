@@ -11,6 +11,7 @@ def student_analysis(students):
         key: {
             "average": sum(value)/len(value),
             "high_grades": len([1 for grade in value if grade >= 90 ]),
+            #sum(1 for grade in value if grade >= 90)
             "unique_grades": len(set(value))
         }
         for key,value in students.items()
@@ -32,7 +33,9 @@ def filter_products(products, min_price, min_rating, min_stock):
             "rating": item["rating"]
         }
         for item in products
-        if item["price"] >= min_price and item["rating"] >= min_rating and item["stock"] >= min_stock
+        if item["price"] >= min_price and 
+        item["rating"] >= min_rating and 
+        item["stock"] >= min_stock
     }
 print(filter_products(products, 70, 4.7, 15))
 
@@ -47,11 +50,22 @@ students = {
 }
 def group_students(students):
     return {
-        value["city"]: [key for key,inner_value in students.items() if value["city"] == inner_value["city"]]
+        value["city"]: [
+            key for key,inner_value in students.items() 
+            if value["city"] == inner_value["city"]]
         for key, value in students.items()
     }
 print(group_students(students))
 
+def group_students2(students):
+    grouped = {}
+
+    for name, info in students.items():
+        city = info["city"]
+        grouped.setdefault(city, []).append(name)
+
+    return grouped
+print(group_students2(students))
 
 print("*4*******************************")
 employees = {
@@ -74,7 +88,26 @@ def department_analysis(employees):
         for key,value in employees.items()
     }
 print(department_analysis(employees))
+print("*4.2*******************************")
+def department_analysis2(employees):
+    grouped = {}
+    for name, info in employees.items():
+        department = info["department"]
+        salary = info["salary"]
 
+        grouped.setdefault(department, []).append(salary)
+    return {
+    department: {
+        "average_salary": round(sum(salaries) / len(salaries), 2),
+        "max_salary": max(salaries),
+        "min_salary": min(salaries),
+        "employees_count": len(salaries)
+    }
+    for department, salaries in grouped.items()
+    }
+print(department_analysis2(employees))
+
+    
 print("*5*******************************")
 products = [
     {"name": "Laptop", "price": 1200, "category": "Electronics"},
@@ -96,6 +129,23 @@ def category_analysis(products):
     }
 print(category_analysis(products))
 
+print("**5.2****************************************************")
+def category_analysis2(products):
+    grouped = {}
+
+    for item in products:
+        category = item["category"]
+        grouped.setdefault(category, []).append(item["price"])
+
+    return {
+        category: {
+            "count": len(prices),
+            "total_price": sum(prices),
+            "average_price": round(sum(prices) / len(prices), 2)
+        }
+        for category, prices in grouped.items()
+    }
+print(category_analysis2(products))
 print("*6*******************************")
 students = {
     "Anna": {"grades": [90, 85, 95, 100], "attendance": 95},
@@ -171,7 +221,7 @@ def sales_ranking(sales):
     for item in sales:
         name = item["employee"]
         sale_sum = item["amount"]
-        group[name] = sale_sum
+        group[name] = group.get(name, 0) + sale_sum
     res = []
     for key,value in group.items():
         res.append((key,value))
@@ -237,5 +287,7 @@ def advanced_student_analysis(students):
         unique_grades = len(set(value["grades"]))
         if avg >= 85 and value["attendance"] >= 90:
             res.append((key, avg, high_grades,unique_grades,value["city"]))
-    return res
+    return sorted(res, key=lambda x:(
+        -x[1], -x[2], -x[3], [0]
+    ))
 print(advanced_student_analysis(students))
