@@ -140,5 +140,22 @@ students = [
     {"name": "Alex", "grades": [80, 85, 90], "attendance": 85}
 ]
 def advanced_ranking(students):
+    res = []
     for st in students:
-        avg = 
+        avg = sum(st["grades"]) / len(st["grades"])
+        mark = len([1 for grade in st["grades"] if grade >= 90])
+        if avg >= 85 and st["attendance"] >= 90:
+            res.append((st["name"], avg, mark, st["attendance"]))
+    return sorted(res, key=lambda item: (-item[1], -item[2], -item[3], item[0]))
+print(advanced_ranking(students))
+
+print("**10******************************")
+employees = [
+    {"name": "Anna", "department": "IT", "salary": 3000, "skills": {"Python", "SQL", "Git"}},
+    {"name": "John", "department": "HR", "salary": 2500, "skills": {"Excel", "Communication"}},
+    {"name": "Mike", "department": "IT", "salary": 4000, "skills": {"Python", "SQL", "Docker"}},
+    {"name": "Kate", "department": "Finance", "salary": 3500, "skills": {"Excel", "SQL"}},
+    {"name": "Alex", "department": "IT", "salary": 2800, "skills": {"Python", "Git"}}
+]
+def advanced_employee_analysis(employees):
+    
