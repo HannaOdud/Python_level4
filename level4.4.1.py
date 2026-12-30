@@ -90,7 +90,10 @@ products = [
     {"name": "Monitor", "price": 350, "rating": 4.7, "sales": 150}
 ]
 def rank_products(products):
-    return sorted(products, key=lambda item: ( -item["rating"], -item["sales"], item["price"], item["name"] ))
+    before_last = sorted(products, key=lambda item: ( -item["rating"], -item["sales"], item["price"], item["name"] ))
+    return [(item["name"], item["rating"], item["sales"], item["price"])
+            for item in before_last]
+
 print(rank_products(products))
 
 
@@ -108,6 +111,7 @@ def attendance_analysis(students):
         attendance_count = len([1 for item in value if item == True])
         attendance_rate = round((attendance_count / len(value) * 100),2)
         perfect_attendance = all([item for item in value])
+        #perfect_attendance = all(value)
         res[name] = {
             "attendance_count": attendance_count,
             "attendance_rate": attendance_rate,
@@ -125,7 +129,9 @@ customer_c = {"Mouse", "Phone", "Tablet"}
 def purchase_analysis(customer_a, customer_b, customer_c):
     return {
         "all_three": customer_a & customer_b  &  customer_c,
-        "at_least_two": 1,
+        "at_least_two": (customer_a & customer_b) |
+                        (customer_a & customer_c) |
+                        (customer_b & customer_c),
         "only_a": customer_a - customer_b - customer_c,
         "all_products": customer_a | customer_b | customer_c
     }
@@ -157,11 +163,9 @@ employees = [
     {"name": "Kate", "department": "Finance", "salary": 3500, "skills": {"Excel", "SQL"}},
     {"name": "Alex", "department": "IT", "salary": 2800, "skills": {"Python", "Git"}}
 ]
+
 def advanced_employee_analysis(employees):
- 
     it_skills_set = [em["skills"] for em in employees if em["department"] == "IT"]
-    for em in employees:
-        branch = em["department"]
     grouped = {
         "departments": {
             em["department"]:{
@@ -171,9 +175,42 @@ def advanced_employee_analysis(employees):
                 "skills": set.union(*[person["skills"] for person in employees if em["department"] == person["department"]])
 
             }
+            for em in employees
         },
         "python_experts": [em["name"] for em in employees if "Python" in em["skills"]],
         "common_it_skills": set.intersection(*it_skills_set) 
     }  
     return grouped  
 print(advanced_employee_analysis(employees))
+
+def advanced_employee_analysis2(employees):
+    grouped = {}
+    for employee in employees:
+        department = employee["department"]
+        grouped.setdefault(department, []).append(employee)
+    
+    result = {}
+    for department, people in grouped.items():
+        salaries = [person["salary"]for person in people]
+        
+        all_skills = set()
+        for person in people:
+            all_skills.update(person["skills"])
+
+        result[department] = {
+            "employees_count": len(people),
+            "average_salary": round(sum(salaries) / len(salaries), 2),
+            "max_salary": max(salaries),
+            "skills": all_skills
+        }
+    it_employees = grouped["IT"]
+    common_it_skills = set.intersection(
+        *(person["skills"] for person in it_employees)
+    )
+    return {
+        "departments": result,
+        "python_experts": [person["name"]for person in employees
+            if "Python" in person["skills"]],
+        "common_it_skills": common_it_skills
+    }
+print(advanced_employee_analysis2(employees))
