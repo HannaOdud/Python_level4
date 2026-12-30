@@ -158,4 +158,22 @@ employees = [
     {"name": "Alex", "department": "IT", "salary": 2800, "skills": {"Python", "Git"}}
 ]
 def advanced_employee_analysis(employees):
-    
+ 
+    it_skills_set = [em["skills"] for em in employees if em["department"] == "IT"]
+    for em in employees:
+        branch = em["department"]
+    grouped = {
+        "departments": {
+            em["department"]:{
+                "employees_count": sum([1 for person in employees if em["department"] == person["department"]]),
+                "average_salary": sum([person["salary"] for person in employees if em["department"] == person["department"]]) / sum([1 for person in employees if em["department"] == person["department"]]),
+                "max_salary": max([person["salary"] for person in employees if em["department"] == person["department"]]),
+                "skills": set.union(*[person["skills"] for person in employees if em["department"] == person["department"]])
+
+            }
+        },
+        "python_experts": [em["name"] for em in employees if "Python" in em["skills"]],
+        "common_it_skills": set.intersection(*it_skills_set) 
+    }  
+    return grouped  
+print(advanced_employee_analysis(employees))
