@@ -93,7 +93,7 @@ try:
     print(validate_age(-5))   # ValueError
     print(validate_age(150))  # ValueError
     print(validate_age("25")) # TypeError
-except:
+except (TypeError, ValueError) as error:
     print("Error occurred")
 
 
@@ -112,6 +112,7 @@ def process_students(students):
             res[st["name"]] = int(st["grade"])
         except ValueError:
            print("Mistake occurred")
+           #continue
     return res
 print(process_students(students))
 
@@ -132,8 +133,8 @@ def process_products(products):
                 "price": float(product["price"])
             }
             res.append(res_dict)
-        except:
-            print("Mistake occurred")
+        except ValueError:
+            continue
     return res
 print(process_products(products))
 
@@ -157,7 +158,7 @@ def analyze_employees(employees):
            salary = float(employee["salary"])
         except :
             print("Error occurred.")
-        finally:
+        else:
             if salary > 0:
                 total += salary
                 employees_count += 1
@@ -170,4 +171,7 @@ def analyze_employees(employees):
     }
     return res
 print(analyze_employees(employees))
+
+
+
         
