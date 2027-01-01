@@ -1,0 +1,5 @@
+Anna,90
+John,85
+Mike,95
+Kate,70
+Alex,100

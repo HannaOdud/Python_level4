@@ -1,0 +1,6 @@
+Anna,IT,3000
+John,HR,2500
+Mike,IT,4000
+Kate,Finance,3500
+Alex,IT,2800
+Emma,HR,Hello
