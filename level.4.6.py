@@ -76,7 +76,7 @@ def find_word(filename, word):
         content = file.readlines()
     python_line = []
     for line in content:
-        if word in line.lower():
+        if word.lower() in line.lower():
             python_line.append(line.strip())  
     return python_line       
 print(find_word("text.txt", "python")) 
@@ -106,12 +106,15 @@ def grades_statistics(filename):
     grades = []
     for line in content:
         words = line.strip().split(",")
-        print(words)
+        if len(words) != 2:
+            continue
         try:
             grades.append(int(words[1]))
         except ValueError:
             continue
     print(grades)
+    if not grades:
+        return "No valid grades"
     res = {
         "students_count": len(grades),
         "average_grade": sum(grades)/len(grades),
