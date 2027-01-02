@@ -1,4 +1,7 @@
-Python is interesting
+/*Python is interesting
 Java is also interesting
 I am learning Python
-Python is powerful
+Python is powerful*/
+
+Hello Python
+I love coding
