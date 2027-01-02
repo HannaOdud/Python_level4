@@ -162,4 +162,45 @@ def analyze_employees_file(filename):
     except FileNotFoundError:
         return "File not found"
 
-print(analyze_employees_file("employees.txt"))    
+print(analyze_employees_file("employees.txt")) 
+
+def analyze_employees_file2(filename):
+    grouped = {}
+
+    with open(filename, "r", encoding="utf-8") as file:
+        for line in file:
+            cleaned = line.strip()
+            if not cleaned:
+                continue
+
+            parts = [part.strip() for part in cleaned.spit(",")]
+            if len(parts) != 3:
+                continue
+
+            name, department, salary_raw = parts
+            if not name or not department:
+                continue
+            try:
+                salary = float(salary_raw)
+            except ValueError:
+                continue
+
+            if salary <=0 or salary != salary or salary == float("inf") or salary==float("-inf"):
+                continue
+
+            grouped.setdefault(department, []).append((name,salary))
+    result = {}
+    for department, records in grouped.items():
+        salaries = [salary for _, salary in records]
+        salaries = [salary for _, salary in records]
+        top_employee, max_salary = max(records, key=lambda item: item[1])
+
+        result[department] = {
+            "employees_count": len(records),
+            "average_salary": round(sum(salaries) / len(salaries), 2),
+            "max_salary": float(max_salary),
+            "top_employee": top_employee,
+        }
+
+    return result
+print(analyze_employees_file2("employees.txt")) 
